@@ -1,0 +1,661 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Ape2itif — รวมพิกัดของดีที่รีวิว</title>
+  <meta name="description" content="รวมพิกัดสินค้าที่รีวิวในคลิป กดเช็คราคาและโค้ดส่วนลดล่าสุดได้เลยครับ" />
+  <meta property="og:title" content="Ape2itif — รวมพิกัดของดีที่รีวิว" />
+  <meta property="og:description" content="รวมพิกัดสินค้าที่รีวิวในคลิป กดเช็คราคาและโค้ดส่วนลดล่าสุดได้เลยครับ" />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600;700;800&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-0: #050816;
+      --bg-1: #0b1228;
+      --card: rgba(13, 20, 42, 0.88);
+      --primary: #06b6d4;
+      --secondary: #8b5cf6;
+      --accent: #facc15;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: rgba(6, 182, 212, 0.32);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      font-family: 'Noto Sans Thai', 'Kanit', system-ui, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(680px circle at 12% 0%, rgba(6, 182, 212, 0.22), transparent 62%),
+        radial-gradient(640px circle at 92% 18%, rgba(139, 92, 246, 0.22), transparent 62%),
+        linear-gradient(170deg, var(--bg-0) 0%, var(--bg-1) 52%, #060916 100%);
+      background-attachment: fixed;
+      padding: 20px 14px 48px;
+    }
+    .wrap {
+      max-width: 560px;
+      margin: 0 auto;
+    }
+    .hero {
+      text-align: center;
+      padding: 22px 18px 20px;
+      border-radius: 26px;
+      background: linear-gradient(160deg, rgba(16, 25, 52, 0.92), rgba(8, 13, 28, 0.94));
+      border: 1.5px solid rgba(6, 182, 212, 0.45);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), 0 0 36px rgba(6, 182, 212, 0.14);
+      margin-bottom: 18px;
+    }
+    .avatar-ring {
+      width: 96px;
+      height: 96px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent));
+      box-shadow: 0 10px 28px rgba(6, 182, 212, 0.35);
+      overflow: hidden;
+    }
+    .avatar {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      border-radius: 50%;
+      background: #0d1630;
+      display: block;
+    }
+    .brand-title {
+      font-family: 'Kanit', sans-serif;
+      font-size: 1.7rem;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      line-height: 1.15;
+    }
+    .handle {
+      color: var(--accent);
+      font-size: 0.92rem;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+    .tagline {
+      color: #cbd5e1;
+      font-size: 0.94rem;
+      line-height: 1.45;
+      margin: 10px auto 14px;
+      max-width: 440px;
+    }
+    .socials {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .social-pill {
+      text-decoration: none;
+      color: #e2f1ff;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .social-pill:hover {
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .search-box {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 16px;
+      border: 1.5px solid rgba(148, 163, 184, 0.28);
+      background: rgba(11, 18, 38, 0.9);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.96rem;
+      outline: none;
+    }
+    .search-box:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.2);
+    }
+    .chips {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+    .chip {
+      border: 1.5px solid rgba(148, 163, 184, 0.3);
+      background: rgba(13, 20, 42, 0.8);
+      color: #cbd5e1;
+      font-family: 'Kanit', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 7px 15px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .chip.active {
+      background: linear-gradient(120deg, var(--primary), var(--secondary));
+      border-color: rgba(255, 255, 255, 0.45);
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(6, 182, 212, 0.35);
+    }
+    .grid {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .card {
+      border-radius: 24px;
+      overflow: hidden;
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55);
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(250, 204, 21, 0.65);
+    }
+    .media-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: radial-gradient(circle at 50% 45%, rgba(6, 182, 212, 0.18), rgba(7, 11, 24, 0.96) 72%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .media-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .top-badges {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      pointer-events: none;
+    }
+    .code-tag {
+      background: rgba(5, 8, 22, 0.88);
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      color: var(--accent);
+      font-family: 'Kanit', sans-serif;
+      font-weight: 800;
+      font-size: 0.9rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+    .pill-badge {
+      background: linear-gradient(120deg, var(--accent), #ffe57f);
+      color: #090d18;
+      font-family: 'Kanit', sans-serif;
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 5px 13px;
+      border-radius: 999px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+    }
+    .card-body {
+      padding: 16px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+    }
+    .cat-tag {
+      color: #67e8f9;
+      font-weight: 700;
+      background: rgba(6, 182, 212, 0.14);
+      border: 1px solid rgba(6, 182, 212, 0.35);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .note-tag {
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .prod-title {
+      font-family: 'Kanit', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      line-height: 1.3;
+      color: #ffffff;
+    }
+    .highlights {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin: 2px 0 4px;
+    }
+    .highlights li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 0.89rem;
+      color: #cbd5e1;
+      line-height: 1.38;
+    }
+    .chk {
+      color: #34d399;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .cta-btn {
+      margin-top: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 16px;
+      text-decoration: none;
+      font-family: 'Kanit', sans-serif;
+      font-size: 1.04rem;
+      font-weight: 800;
+      color: #080c18;
+      background: linear-gradient(100deg, var(--accent) 0%, #ffe57f 55%, var(--accent) 100%);
+      border: 2px solid #ffffff;
+      box-shadow: 0 10px 26px rgba(250, 204, 21, 0.32);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .cta-btn:active {
+      transform: scale(0.98);
+    }
+    .empty {
+      display: none;
+      text-align: center;
+      padding: 32px 16px;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+    .footer {
+      text-align: center;
+      margin-top: 26px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="hero">
+      <div class="avatar-ring"><img class="avatar" src="img/avatar.png" alt="Ape2itif" /></div>
+      <h1 class="brand-title">Ape2itif</h1>
+      <div class="handle">@aperitifnocturne</div>
+      <p class="tagline">รวมพิกัดสินค้าที่รีวิวในคลิป กดเช็คราคาและโค้ดส่วนลดล่าสุดได้เลยครับ</p>
+      <div class="socials"><a class="social-pill" href="https://www.facebook.com/profile.php?id=1506241609239312" target="_blank" rel="noopener noreferrer">Facebook • Ape2itif</a><a class="social-pill" href="https://www.instagram.com/aperitifnocturne/" target="_blank" rel="noopener noreferrer">Instagram • @aperitifnocturne</a></div>
+    </header>
+
+    <section class="controls">
+      <input id="searchInput" class="search-box" type="search" placeholder="🔍 ค้นหาชื่อสินค้า หรือรหัสเช่น 01, 02..." autocomplete="off" />
+      <div class="chips" id="catChips">
+        <button class="chip active" data-cat="all">ทั้งหมด</button><button class="chip" data-cat="ของดีติดครัว">ของดีติดครัว</button><button class="chip" data-cat="ของดีติดบ้าน">ของดีติดบ้าน</button><button class="chip" data-cat="ของดีสายแคมป์">ของดีสายแคมป์</button>
+      </div>
+    </section>
+
+    <section class="grid" id="productGrid">
+      
+      <article class="card" data-cat="ของดีติดครัว" data-search="14 seagull เครื่องปิ้งขนมปัง 4 แผ่น (สีเงิน) toaster 4 slice ของดีติดครัว 4 แผ่น • 1,500w • แยกคุม 2 ฝั่ง • มอก. ปิ้งพร้อมกัน 4 แผ่น กำลังไฟแรง 1,500w แยกควบคุมอิสระ 2 ฝั่งซ้าย-ขวา ปรับความกรอบได้ 7 ระดับ ช่องใส่กว้างพิเศษ 35 มม. ใส่ขนมปังแผ่นหนาได้สบาย พร้อมแกนล็อกจัดกึ่งกลางอัตโนมัติ กรอบสวยทั่วถึง ครบ 3 ฟังก์ชัน defrost / reheat / cancel + ถาดรองเศษขนมปังแบบลิ้นชัก ตัดไฟอัตโนมัติ มอก. 1641-2552 ประกัน 1 ปี">
+        <div class="media-wrap">
+          <img src="img/seagull_toaster_4slice.jpg" alt="Seagull เครื่องปิ้งขนมปัง 4 แผ่น (สีเงิน) Toaster 4 Slice" loading="lazy" />
+          <div class="top-badges">
+            <span class="code-tag">#14</span>
+            <span class="pill-badge">4 แผ่น • 1,500W • แยกคุม 2 ฝั่ง • มอก.</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="meta-row">
+            <span class="cat-tag">ของดีติดครัว</span>
+            <span class="note-tag">เช็คราคา/โค้ดล่าสุด</span>
+          </div>
+          <h2 class="prod-title">Seagull เครื่องปิ้งขนมปัง 4 แผ่น (สีเงิน) Toaster 4 Slice</h2>
+          <ul class="highlights"><li><span class="chk">✓</span><span>ปิ้งพร้อมกัน 4 แผ่น กำลังไฟแรง 1,500W แยกควบคุมอิสระ 2 ฝั่งซ้าย-ขวา ปรับความกรอบได้ 7 ระดับ</span></li><li><span class="chk">✓</span><span>ช่องใส่กว้างพิเศษ 35 มม. ใส่ขนมปังแผ่นหนาได้สบาย พร้อมแกนล็อกจัดกึ่งกลางอัตโนมัติ กรอบสวยทั่วถึง</span></li><li><span class="chk">✓</span><span>ครบ 3 ฟังก์ชัน Defrost / Reheat / Cancel + ถาดรองเศษขนมปังแบบลิ้นชัก ตัดไฟอัตโนมัติ มอก. 1641-2552 ประกัน 1 ปี</span></li></ul>
+          <a class="cta-btn" href="https://s.shopee.co.th/1gLQIRdf4x" target="_blank" rel="noopener noreferrer">
+            <span>🛒 กดเช็คราคา &amp; สั่งซื้อ (Shopee)</span>
+            <span class="arrow">→</span>
+          </a>
+        </div>
+      </article>
+      <article class="card" data-cat="ของดีติดบ้าน" data-search="13 elife กาต้มน้ำไฟฟ้า 1.8 ลิตร สเตนเลส 304 กันความร้อน (รุ่น es-sh2000p) ของดีติดบ้าน 1.8l • 1,500w • สเตนเลส 304 • 2 ชั้น ความจุ 1.8 ลิตร กำลังไฟแรง 1,500w ต้มน้ำเดือดไวใน 5 นาที ฐานหมุน 360° กดเปิดฝาในปุ่มเดียว โครงสร้าง 2 ชั้นกันความร้อน ด้านในสเตนเลส 304 ปลอดภัยไม่เป็นสนิม ด้านนอกพลาสติกสัมผัสได้ไม่ลวกมือ ระบบป้องกันความปลอดภัย 3 ระดับ ตัดไฟอัตโนมัติเมื่อเดือด/น้ำแห้ง + ฟิวส์นิรภัย มอก. มี 2 สี ประกัน 1 ปี">
+        <div class="media-wrap">
+          <img src="img/elife-electric-kettle-18l.jpg" alt="Elife กาต้มน้ำไฟฟ้า 1.8 ลิตร สเตนเลส 304 กันความร้อน (รุ่น ES-SH2000P)" loading="lazy" />
+          <div class="top-badges">
+            <span class="code-tag">#13</span>
+            <span class="pill-badge">1.8L • 1,500W • สเตนเลส 304 • 2 ชั้น</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="meta-row">
+            <span class="cat-tag">ของดีติดบ้าน</span>
+            <span class="note-tag">เช็คราคา/โค้ดล่าสุด</span>
+          </div>
+          <h2 class="prod-title">Elife กาต้มน้ำไฟฟ้า 1.8 ลิตร สเตนเลส 304 กันความร้อน (รุ่น ES-SH2000P)</h2>
+          <ul class="highlights"><li><span class="chk">✓</span><span>ความจุ 1.8 ลิตร กำลังไฟแรง 1,500W ต้มน้ำเดือดไวใน 5 นาที ฐานหมุน 360° กดเปิดฝาในปุ่มเดียว</span></li><li><span class="chk">✓</span><span>โครงสร้าง 2 ชั้นกันความร้อน ด้านในสเตนเลส 304 ปลอดภัยไม่เป็นสนิม ด้านนอกพลาสติกสัมผัสได้ไม่ลวกมือ</span></li><li><span class="chk">✓</span><span>ระบบป้องกันความปลอดภัย 3 ระดับ ตัดไฟอัตโนมัติเมื่อเดือด/น้ำแห้ง + ฟิวส์นิรภัย มอก. มี 2 สี ประกัน 1 ปี</span></li></ul>
+          <a class="cta-btn" href="https://s.shopee.co.th/6fk2X02Rxp" target="_blank" rel="noopener noreferrer">
+            <span>🛒 กดเช็คราคา &amp; สั่งซื้อ (Shopee)</span>
+            <span class="arrow">→</span>
+          </a>
+        </div>
+      </article>
+      <article class="card" data-cat="ของดีติดครัว" data-search="12 han river หม้อทอดไร้น้ำมัน 8 ลิตร หน้าต่างโปร่งใส ลูกบิดคู่ ของดีติดครัว 8l • 1,450w • หน้าต่างใส • มอก. ความจุใหญ่ 8 ลิตร กำลังไฟ 1,450w ระบบลมร้อนหมุนเวียน 360° พัดลม 9 ใบพัด อบไก่ทั้งตัวได้กรอบนอกนุ่มใน มีหน้าต่างโปร่งใสมองเห็นอาหารสุกชัด ควบคุมง่ายด้วยลูกบิดคู่ (80–200°c / 60 นาที) พร้อม 10 เมนูแนะนำด้านบน ดึงตะกร้าออกหยุดทำงานอัตโนมัติ มาตรฐาน มอก. 1641-2552 ตะกร้าเคลือบไม่ติดหม้อล้างง่าย มี 2 สี ประกัน 1 ปี">
+        <div class="media-wrap">
+          <img src="img/han-river-airfryer-8l.png" alt="HAN RIVER หม้อทอดไร้น้ำมัน 8 ลิตร หน้าต่างโปร่งใส ลูกบิดคู่" loading="lazy" />
+          <div class="top-badges">
+            <span class="code-tag">#12</span>
+            <span class="pill-badge">8L • 1,450W • หน้าต่างใส • มอก.</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="meta-row">
+            <span class="cat-tag">ของดีติดครัว</span>
+            <span class="note-tag">เช็คราคา/โค้ดล่าสุด</span>
+          </div>
+          <h2 class="prod-title">HAN RIVER หม้อทอดไร้น้ำมัน 8 ลิตร หน้าต่างโปร่งใส ลูกบิดคู่</h2>
+          <ul class="highlights"><li><span class="chk">✓</span><span>ความจุใหญ่ 8 ลิตร กำลังไฟ 1,450W ระบบลมร้อนหมุนเวียน 360° พัดลม 9 ใบพัด อบไก่ทั้งตัวได้กรอบนอกนุ่มใน</span></li><li><span class="chk">✓</span><span>มีหน้าต่างโปร่งใสมองเห็นอาหารสุกชัด ควบคุมง่ายด้วยลูกบิดคู่ (80–200°C / 60 นาที) พร้อม 10 เมนูแนะนำด้านบน</span></li><li><span class="chk">✓</span><span>ดึงตะกร้าออกหยุดทำงานอัตโนมัติ มาตรฐาน มอก. 1641-2552 ตะกร้าเคลือบไม่ติดหม้อล้างง่าย มี 2 สี ประกัน 1 ปี</span></li></ul>
+          <a class="cta-btn" href="https://s.shopee.co.th/9V4Du8guCn" target="_blank" rel="noopener noreferrer">
+            <span>🛒 กดเช็คราคา &amp; สั่งซื้อ (Shopee)</span>
+            <span class="arrow">→</span>
+          </a>
+        </div>
+      </article>
+      <article class="card" data-cat="ของดีติดบ้าน" data-search="11 elago เครื่องดูดฝุ่นไร้สาย 468,000pa + ดูดไรฝุ่น (รุ่น kh-288) ของดีติดบ้าน 468,000pa • ดูด+ถู+ไรฝุ่น uv • ประกัน 5 ปี แรงดูดสูงสุด 468,000pa ปรับได้ 2 ระดับ น้ำหนักเบา 1.5 กก. พร้อมผ้าม็อบถูพื้นและไฟ led ส่องฝุ่น เปลี่ยนหัวได้ครบชุด: หัวดูดพื้น, หัวดูดไรฝุ่นที่นอนแสง uv, หัวแปรงซอกมุม, หัวแปรงขนนุ่ม ใช้ได้ทั้งบ้านและในรถ กรอง hepa 4 ชั้น แบต 20,000mah ใช้นานสูงสุด 60 นาที ชาร์จ type-c เสียงเบา ≤70db ประกัน 5 ปี">
+        <div class="media-wrap">
+          <img src="img/elago-cordless-vacuum.jpg" alt="Elago เครื่องดูดฝุ่นไร้สาย 468,000Pa + ดูดไรฝุ่น (รุ่น KH-288)" loading="lazy" />
+          <div class="top-badges">
+            <span class="code-tag">#11</span>
+            <span class="pill-badge">468,000Pa • ดูด+ถู+ไรฝุ่น UV • ประกัน 5 ปี</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="meta-row">
+            <span class="cat-tag">ของดีติดบ้าน</span>
+            <span class="note-tag">เช็คราคา/โค้ดล่าสุด</span>
+          </div>
+          <h2 class="prod-title">Elago เครื่องดูดฝุ่นไร้สาย 468,000Pa + ดูดไรฝุ่น (รุ่น KH-288)</h2>
+          <ul class="highlights"><li><span class="chk">✓</span><span>แรงดูดสูงสุด 468,000Pa ปรับได้ 2 ระดับ น้ำหนักเบา 1.5 กก. พร้อมผ้าม็อบถูพื้นและไฟ LED ส่องฝุ่น</span></li><li><span class="chk">✓</span><span>เปลี่ยนหัวได้ครบชุด: หัวดูดพื้น, หัวดูดไรฝุ่นที่นอนแสง UV, หัวแปรงซอกมุม, หัวแปรงขนนุ่ม ใช้ได้ทั้งบ้านและในรถ</span></li><li><span class="chk">✓</span><span>กรอง HEPA 4 ชั้น แบต 20,000mAh ใช้นานสูงสุด 60 นาที ชาร์จ Type-C เสียงเบา ≤70dB ประกัน 5 ปี</span></li></ul>
+          <a class="cta-btn" href="https://s.shopee.co.th/3BA9PAPCvA?share_channel_code=6" target="_blank" rel="noopener noreferrer">
+            <span>🛒 กดเช็คราคา &amp; สั่งซื้อ (Shopee)</span>
+            <span class="arrow">→</span>
+          </a>
+        </div>
+      </article>
+      <article class="card" data-cat="ของดีติดครัว" data-search="10 seagull หม้อด้ามไฟฟ้าอเนกประสงค์ 2 ลิตร พร้อมชั้นนึ่ง (สีครีม) ของดีติดครัว 2l พร้อมชั้นนึ่ง • ปลั๊กอยู่ปลายด้าม ความจุ 2 ลิตร พร้อมชั้นนึ่ง ต้ม ผัด แกง นึ่ง ต้มพร้อมนึ่ง 2 เมนูได้ในเวลาเดียวกัน ดีไซน์ด้ามยาวจับถนัดยกเทง่าย ช่องเสียบสายไฟอยู่ปลายด้ามจับ ล้างสะดวกไม่กลัวน้ำเข้า เคลือบ non-stick ptfe food grade ปรับไฟ 2 ระดับ 700w ตัดไฟอัตโนมัติ ฝาแก้ววางมือถือได้">
+        <div class="media-wrap">
+          <img src="img/seagull_handle_pot_2l_steamer.png" alt="Seagull หม้อด้ามไฟฟ้าอเนกประสงค์ 2 ลิตร พร้อมชั้นนึ่ง (สีครีม)" loading="lazy" />
+          <div class="top-badges">
+            <span class="code-tag">#10</span>
+            <span class="pill-badge">2L พร้อมชั้นนึ่ง • ปลั๊กอยู่ปลายด้าม</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="meta-row">
+            <span class="cat-tag">ของดีติดครัว</span>
+            <span class="note-tag">เช็คราคา/โค้ดล่าสุด</span>
+          </div>
+          <h2 class="prod-title">Seagull หม้อด้ามไฟฟ้าอเนกประสงค์ 2 ลิตร พร้อมชั้นนึ่ง (สีครีม)</h2>
+          <ul class="highlights"><li><span class="chk">✓</span><span>ความจุ 2 ลิตร พร้อมชั้นนึ่ง ต้ม ผัด แกง นึ่ง ต้มพร้อมนึ่ง 2 เมนูได้ในเวลาเดียวกัน</span></li><li><span class="chk">✓</span><span>ดีไซน์ด้ามยาวจับถนัดยกเทง่าย ช่องเสียบสายไฟอยู่ปลายด้ามจับ ล้างสะดวกไม่กลัวน้ำเข้า</span></li><li><span class="chk">✓</span><span>เคลือบ Non-Stick PTFE Food Grade ปรับไฟ 2 ระดับ 700W ตัดไฟอัตโนมัติ ฝาแก้ววางมือถือได้</span></li></ul>
+          <a class="cta-btn" href="https://s.shopee.co.th/8KsFYdG6lN?share_channel_code=6" target="_blank" rel="noopener noreferrer">
+            <span>🛒 กดเช็คราคา &amp; สั่งซื้อ (Shopee)</span>
+            <span class="arrow">→</span>
+          </a>
+        </div>
+      </article>
+      <article class="card" data-cat="ของดีสายแคมป์" data-search="09 wthb outdoor กระติกน้ำแข็งแคมป์ปิ้ง 28 ลิตร ของดีสายแคมป์ เย็น 48 ชม. • นั่งได้ 200 กก. • ที่เปิดขวดในตัว ความจุ 28 ลิตร จุกระป๋องได้ ~60 กระป๋อง ฉนวนโฟม pu เก็บเย็นนานสูงสุด 48 ชม. (ร้อน 4–6 ชม.) มีที่เปิดขวดสเตนเลสในตัวที่ขอบกระติก + โครงสร้างแกร่งนั่งแทนเก้าอี้ได้ รับน้ำหนักสูงสุด 200 กก. ช่องวางแก้วบนฝา 4 ช่อง ด้ามจับสเตนเลสหุ้มโฟมนุ่ม มีให้เลือก 3 สี (ดำ เขียว กากี)">
+        <div class="media-wrap">
+          <img src="img/wthb_outdoor_cooler_28l.png" alt="WTHB Outdoor กระติกน้ำแข็งแคมป์ปิ้ง 28 ลิตร" loading="lazy" />
+          <div class="top-badges">
+            <span class="code-tag">#09</span>
+            <span class="pill-badge">เย็น 48 ชม. • นั่งได้ 200 กก. • ที่เปิดขวดในตัว</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="meta-row">
+            <span class="cat-tag">ของดีสายแคมป์</span>
+            <span class="note-tag">เช็คราคา/โค้ดล่าสุด</span>
+          </div>
+          <h2 class="prod-title">WTHB Outdoor กระติกน้ำแข็งแคมป์ปิ้ง 28 ลิตร</h2>
+          <ul class="highlights"><li><span class="chk">✓</span><span>ความจุ 28 ลิตร จุกระป๋องได้ ~60 กระป๋อง ฉนวนโฟม PU เก็บเย็นนานสูงสุด 48 ชม. (ร้อน 4–6 ชม.)</span></li><li><span class="chk">✓</span><span>มีที่เปิดขวดสเตนเลสในตัวที่ขอบกระติก + โครงสร้างแกร่งนั่งแทนเก้าอี้ได้ รับน้ำหนักสูงสุด 200 กก.</span></li><li><span class="chk">✓</span><span>ช่องวางแก้วบนฝา 4 ช่อง ด้ามจับสเตนเลสหุ้มโฟมนุ่ม มีให้เลือก 3 สี (ดำ เขียว กากี)</span></li></ul>
+          <a class="cta-btn" href="https://s.shopee.co.th/7pvxWjJN0n?share_channel_code=6" target="_blank" rel="noopener noreferrer">
+            <span>🛒 กดเช็คราคา &amp; สั่งซื้อ (Shopee)</span>
+            <span class="arrow">→</span>
+          </a>
+        </div>
+      </article>
+      <article class="card" data-cat="ของดีติดครัว" data-search="08 smarthome หม้อทอดไร้น้ำมัน 3.5 ลิตร (รุ่น mv-1350) ของดีติดครัว 1,350w • non-stick • ประกัน 3 ปี ความจุ 3.5 ลิตร กำลังไฟ 1,350w ระบบลมร้อนรอบทิศทาง กรอบนอกนุ่มในไม่ต้องใส่น้ำมัน ปรับอุณหภูมิ 80–200°c ตั้งเวลาสูงสุด 30 นาที ปุ่มหมุนโรสโกลด์ใช้งานง่าย พร้อมตัดไฟอัตโนมัติ ตะกร้าเคลือบ non-stick แยกน้ำมันล้างง่าย มาตรฐาน มอก. 1641-2552 รับประกันศูนย์ 3 ปีเต็ม">
+        <div class="media-wrap">
+          <img src="img/smarthome_air_fryer_35l.png" alt="SMARTHOME หม้อทอดไร้น้ำมัน 3.5 ลิตร (รุ่น MV-1350)" loading="lazy" />
+          <div class="top-badges">
+            <span class="code-tag">#08</span>
+            <span class="pill-badge">1,350W • Non-stick • ประกัน 3 ปี</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="meta-row">
+            <span class="cat-tag">ของดีติดครัว</span>
+            <span class="note-tag">เช็คราคา/โค้ดล่าสุด</span>
+          </div>
+          <h2 class="prod-title">SMARTHOME หม้อทอดไร้น้ำมัน 3.5 ลิตร (รุ่น MV-1350)</h2>
+          <ul class="highlights"><li><span class="chk">✓</span><span>ความจุ 3.5 ลิตร กำลังไฟ 1,350W ระบบลมร้อนรอบทิศทาง กรอบนอกนุ่มในไม่ต้องใส่น้ำมัน</span></li><li><span class="chk">✓</span><span>ปรับอุณหภูมิ 80–200°C ตั้งเวลาสูงสุด 30 นาที ปุ่มหมุนโรสโกลด์ใช้งานง่าย พร้อมตัดไฟอัตโนมัติ</span></li><li><span class="chk">✓</span><span>ตะกร้าเคลือบ Non-stick แยกน้ำมันล้างง่าย มาตรฐาน มอก. 1641-2552 รับประกันศูนย์ 3 ปีเต็ม</span></li></ul>
+          <a class="cta-btn" href="https://s.shopee.co.th/1W1tnS5dqK?share_channel_code=6" target="_blank" rel="noopener noreferrer">
+            <span>🛒 กดเช็คราคา &amp; สั่งซื้อ (Shopee)</span>
+            <span class="arrow">→</span>
+          </a>
+        </div>
+      </article>
+      <article class="card" data-cat="ของดีสายแคมป์" data-search="07 mobi garden กระติกน้ำแข็งแคมป์ปิ้ง (16l / 25l / 36l) ของดีสายแคมป์ เย็นนานสุด 120 ชม. • 36l มีล้อลาก เก็บความเย็นยาวนานสูงสุด 120 ชม. (5 วัน 5 คืน) เลือกได้ 16l / 25l / 36l โครงสร้างฉนวน 3 ชั้น โฟม pu ความหนาแน่นสูงหุ้ม 6 ด้าน + ชั้นใน pp food grade ตัวล็อกยาง tpu + ขอบยางซิลิโคนปิดแน่น หลุมวางแก้ว 2 ช่อง + ไม้บรรทัดวัดปลา">
+        <div class="media-wrap">
+          <img src="img/mobi_garden_cooler.jpg" alt="Mobi Garden กระติกน้ำแข็งแคมป์ปิ้ง (16L / 25L / 36L)" loading="lazy" />
+          <div class="top-badges">
+            <span class="code-tag">#07</span>
+            <span class="pill-badge">เย็นนานสุด 120 ชม. • 36L มีล้อลาก</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="meta-row">
+            <span class="cat-tag">ของดีสายแคมป์</span>
+            <span class="note-tag">เช็คราคา/โค้ดล่าสุด</span>
+          </div>
+          <h2 class="prod-title">Mobi Garden กระติกน้ำแข็งแคมป์ปิ้ง (16L / 25L / 36L)</h2>
+          <ul class="highlights"><li><span class="chk">✓</span><span>เก็บความเย็นยาวนานสูงสุด 120 ชม. (5 วัน 5 คืน) เลือกได้ 16L / 25L / 36L</span></li><li><span class="chk">✓</span><span>โครงสร้างฉนวน 3 ชั้น โฟม PU ความหนาแน่นสูงหุ้ม 6 ด้าน + ชั้นใน PP Food Grade</span></li><li><span class="chk">✓</span><span>ตัวล็อกยาง TPU + ขอบยางซิลิโคนปิดแน่น หลุมวางแก้ว 2 ช่อง + ไม้บรรทัดวัดปลา</span></li></ul>
+          <a class="cta-btn" href="https://s.shopee.co.th/9ARKrTuaR0?share_channel_code=6" target="_blank" rel="noopener noreferrer">
+            <span>🛒 กดเช็คราคา &amp; สั่งซื้อ (Shopee)</span>
+            <span class="arrow">→</span>
+          </a>
+        </div>
+      </article>
+      <article class="card" data-cat="ของดีติดครัว" data-search="06 seagull เครื่องซีลสุญญากาศ (สีครีม) ของดีติดครัว แรงดูด -65 kpa • แถมถุง 10 ใบ แรงดูดสุญญากาศสูงถึง -65 kpa ซีลแน่นปิดสนิท ยืดอายุความสดได้ยาวนาน 4 ฟังก์ชันอัตโนมัติในปุ่มเดียว + จอ led นับเวลาถอยหลัง + แถบซีลกว้าง 30 ซม. มีถาดรองน้ำ ปุ่มล็อกฝา 2 ด้าน คัตเตอร์ตัดถุง สายไฟถอดได้ แถมฟรีถุงลายนูน 10 ใบ">
+        <div class="media-wrap">
+          <img src="img/seagull_vacuum_sealer.jpg" alt="Seagull เครื่องซีลสุญญากาศ (สีครีม)" loading="lazy" />
+          <div class="top-badges">
+            <span class="code-tag">#06</span>
+            <span class="pill-badge">แรงดูด -65 kPa • แถมถุง 10 ใบ</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="meta-row">
+            <span class="cat-tag">ของดีติดครัว</span>
+            <span class="note-tag">เช็คราคา/โค้ดล่าสุด</span>
+          </div>
+          <h2 class="prod-title">Seagull เครื่องซีลสุญญากาศ (สีครีม)</h2>
+          <ul class="highlights"><li><span class="chk">✓</span><span>แรงดูดสุญญากาศสูงถึง -65 kPa ซีลแน่นปิดสนิท ยืดอายุความสดได้ยาวนาน</span></li><li><span class="chk">✓</span><span>4 ฟังก์ชันอัตโนมัติในปุ่มเดียว + จอ LED นับเวลาถอยหลัง + แถบซีลกว้าง 30 ซม.</span></li><li><span class="chk">✓</span><span>มีถาดรองน้ำ ปุ่มล็อกฝา 2 ด้าน คัตเตอร์ตัดถุง สายไฟถอดได้ แถมฟรีถุงลายนูน 10 ใบ</span></li></ul>
+          <a class="cta-btn" href="https://s.shopee.co.th/20yAGGd2yn?share_channel_code=6" target="_blank" rel="noopener noreferrer">
+            <span>🛒 กดเช็คราคา &amp; สั่งซื้อ (Shopee)</span>
+            <span class="arrow">→</span>
+          </a>
+        </div>
+      </article>
+      <article class="card" data-cat="ของดีติดครัว" data-search="05 seagull หม้อไฟฟ้าอเนกประสงค์ 1.8 ลิตร (สีครีม) ของดีติดครัว 800w • 3 ระดับ • วางมือถือได้ ทำและทานได้ในหม้อเดียว ไฟแรง 800w ปรับได้ 3 ระดับ (อุ่น เคี่ยว ต้ม ผัด ชาบู) เคลือบ ptfe food grade ไม่ติดหม้อ หูจับใหญ่ไม่ร้อนมือ ฝาแก้วใสวางมือถือได้ มีฝาปิดช่องเสียบปลั๊กกันน้ำเข้า สายไฟถอดเก็บง่าย พร้อมระบบตัดไฟอัตโนมัติ">
+        <div class="media-wrap">
+          <img src="img/seagull_multi_cooker_18l_cream.jpg" alt="Seagull หม้อไฟฟ้าอเนกประสงค์ 1.8 ลิตร (สีครีม)" loading="lazy" />
+          <div class="top-badges">
+            <span class="code-tag">#05</span>
+            <span class="pill-badge">800W • 3 ระดับ • วางมือถือได้</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="meta-row">
+            <span class="cat-tag">ของดีติดครัว</span>
+            <span class="note-tag">เช็คราคา/โค้ดล่าสุด</span>
+          </div>
+          <h2 class="prod-title">Seagull หม้อไฟฟ้าอเนกประสงค์ 1.8 ลิตร (สีครีม)</h2>
+          <ul class="highlights"><li><span class="chk">✓</span><span>ทำและทานได้ในหม้อเดียว ไฟแรง 800W ปรับได้ 3 ระดับ (อุ่น เคี่ยว ต้ม ผัด ชาบู)</span></li><li><span class="chk">✓</span><span>เคลือบ PTFE Food Grade ไม่ติดหม้อ หูจับใหญ่ไม่ร้อนมือ ฝาแก้วใสวางมือถือได้</span></li><li><span class="chk">✓</span><span>มีฝาปิดช่องเสียบปลั๊กกันน้ำเข้า สายไฟถอดเก็บง่าย พร้อมระบบตัดไฟอัตโนมัติ</span></li></ul>
+          <a class="cta-btn" href="https://s.shopee.co.th/5Av9rwHKiK?share_channel_code=6" target="_blank" rel="noopener noreferrer">
+            <span>🛒 กดเช็คราคา &amp; สั่งซื้อ (Shopee)</span>
+            <span class="arrow">→</span>
+          </a>
+        </div>
+      </article>
+      <article class="card" data-cat="ของดีติดครัว" data-search="04 seagull หม้อทอดกรอบไร้น้ำมัน ดิจิตอล 5 ลิตร (สีดำ) ของดีติดครัว หน้าต่างใส • จุ 5 ลิตร หน้าต่างใสพร้อมไฟส่องสว่าง มองเห็นอาหารสุกได้ชัดไม่ต้องเปิดฝา เมกะไซซ์ 5 ลิตร + 8 โปรแกรมอัตโนมัติ (80–200°c / 1–60 นาที) จอสัมผัส lcd cyclone air twin turbo ใบพัด 2 ชั้น + ตัดไฟอัตโนมัติ + มอก. 1641-2552">
+        <div class="media-wrap">
+          <img src="img/seagull_air_fryer_5l.jpg" alt="Seagull หม้อทอดกรอบไร้น้ำมัน ดิจิตอล 5 ลิตร (สีดำ)" loading="lazy" />
+          <div class="top-badges">
+            <span class="code-tag">#04</span>
+            <span class="pill-badge">หน้าต่างใส • จุ 5 ลิตร</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="meta-row">
+            <span class="cat-tag">ของดีติดครัว</span>
+            <span class="note-tag">เช็คราคา/โค้ดล่าสุด</span>
+          </div>
+          <h2 class="prod-title">Seagull หม้อทอดกรอบไร้น้ำมัน ดิจิตอล 5 ลิตร (สีดำ)</h2>
+          <ul class="highlights"><li><span class="chk">✓</span><span>หน้าต่างใสพร้อมไฟส่องสว่าง มองเห็นอาหารสุกได้ชัดไม่ต้องเปิดฝา</span></li><li><span class="chk">✓</span><span>เมกะไซซ์ 5 ลิตร + 8 โปรแกรมอัตโนมัติ (80–200°C / 1–60 นาที) จอสัมผัส LCD</span></li><li><span class="chk">✓</span><span>Cyclone Air Twin Turbo ใบพัด 2 ชั้น + ตัดไฟอัตโนมัติ + มอก. 1641-2552</span></li></ul>
+          <a class="cta-btn" href="https://s.shopee.co.th/3Vmvr9rhXC?share_channel_code=6" target="_blank" rel="noopener noreferrer">
+            <span>🛒 กดเช็คราคา &amp; สั่งซื้อ (Shopee)</span>
+            <span class="arrow">→</span>
+          </a>
+        </div>
+      </article>
+      <article class="card" data-cat="ของดีติดครัว" data-search="03 seagull หม้อหุงข้าวดิจิตอล 1.8 ลิตร (860w) ของดีติดครัว 6 โปรแกรม • ตั้งเวลา 24 ชม. 6 โปรแกรมอัตโนมัติ (หุง ตุ๋น ข้าวต้ม นึ่ง อุ่นซ้ำ อุ่นร้อน) กำลังไฟ 860w เซ็นเซอร์คู่คุมอุณหภูมิบน-ล่าง + ตั้งเวลาหุงล่วงหน้าได้สูงสุด 24 ชม. หม้อในเคลือบนอนสติ๊กไม่ติดหม้อ แถมทัพพี ถ้วยตวง ชั้นนึ่ง + มอก.">
+        <div class="media-wrap">
+          <img src="img/seagull_rice_cooker_18l.jpg" alt="Seagull หม้อหุงข้าวดิจิตอล 1.8 ลิตร (860W)" loading="lazy" />
+          <div class="top-badges">
+            <span class="code-tag">#03</span>
+            <span class="pill-badge">6 โปรแกรม • ตั้งเวลา 24 ชม.</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="meta-row">
+            <span class="cat-tag">ของดีติดครัว</span>
+            <span class="note-tag">เช็คราคา/โค้ดล่าสุด</span>
+          </div>
+          <h2 class="prod-title">Seagull หม้อหุงข้าวดิจิตอล 1.8 ลิตร (860W)</h2>
+          <ul class="highlights"><li><span class="chk">✓</span><span>6 โปรแกรมอัตโนมัติ (หุง ตุ๋น ข้าวต้ม นึ่ง อุ่นซ้ำ อุ่นร้อน) กำลังไฟ 860W</span></li><li><span class="chk">✓</span><span>เซ็นเซอร์คู่คุมอุณหภูมิบน-ล่าง + ตั้งเวลาหุงล่วงหน้าได้สูงสุด 24 ชม.</span></li><li><span class="chk">✓</span><span>หม้อในเคลือบนอนสติ๊กไม่ติดหม้อ แถมทัพพี ถ้วยตวง ชั้นนึ่ง + มอก.</span></li></ul>
+          <a class="cta-btn" href="https://s.shopee.co.th/8AYV4omK7d?share_channel_code=6" target="_blank" rel="noopener noreferrer">
+            <span>🛒 กดเช็คราคา &amp; สั่งซื้อ (Shopee)</span>
+            <span class="arrow">→</span>
+          </a>
+        </div>
+      </article>
+      <article class="card" data-cat="ของดีติดบ้าน" data-search="02 seagull เครื่องทำน้ำแข็งอัตโนมัติ 1.4 ลิตร (สีครีม) ของดีติดบ้าน ทำน้ำแข็งไวใน 6 นาที ได้น้ำแข็งก้อนเล็กพร้อมใช้ใน 6 นาที สูงสุด 12 กก./วัน โหมด self-cleaning ล้างเครื่องอัตโนมัติ + ฝาถอดล้างได้ แจ้งเตือนอัจฉริยะเมื่อน้ำหมด / น้ำแข็งเต็ม แถมตะกร้า + ที่ตัก">
+        <div class="media-wrap">
+          <img src="img/seagull_ice_maker_14l.jpg" alt="Seagull เครื่องทำน้ำแข็งอัตโนมัติ 1.4 ลิตร (สีครีม)" loading="lazy" />
+          <div class="top-badges">
+            <span class="code-tag">#02</span>
+            <span class="pill-badge">ทำน้ำแข็งไวใน 6 นาที</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="meta-row">
+            <span class="cat-tag">ของดีติดบ้าน</span>
+            <span class="note-tag">เช็คราคา/โค้ดล่าสุด</span>
+          </div>
+          <h2 class="prod-title">Seagull เครื่องทำน้ำแข็งอัตโนมัติ 1.4 ลิตร (สีครีม)</h2>
+          <ul class="highlights"><li><span class="chk">✓</span><span>ได้น้ำแข็งก้อนเล็กพร้อมใช้ใน 6 นาที สูงสุด 12 กก./วัน</span></li><li><span class="chk">✓</span><span>โหมด Self-Cleaning ล้างเครื่องอัตโนมัติ + ฝาถอดล้างได้</span></li><li><span class="chk">✓</span><span>แจ้งเตือนอัจฉริยะเมื่อน้ำหมด / น้ำแข็งเต็ม แถมตะกร้า + ที่ตัก</span></li></ul>
+          <a class="cta-btn" href="https://s.shopee.co.th/A00OiJwuLl?share_channel_code=6" target="_blank" rel="noopener noreferrer">
+            <span>🛒 กดเช็คราคา &amp; สั่งซื้อ (Shopee)</span>
+            <span class="arrow">→</span>
+          </a>
+        </div>
+      </article>
+      <article class="card" data-cat="ของดีติดครัว" data-search="01 seagull เครื่องบดสับอาหารไฟฟ้า 0.6 ลิตร (สีครีม) ของดีติดครัว บดละเอียดใน 5 วิ บดสับทันใจใน 5 วินาที รอบปั่นสูงสุด 12,500 รอบ/นาที ใบมีดสเตนเลส 4 ชั้น + โถแก้วใสหนาไม่ติดกลิ่นอาหาร ถอดล้างได้ทุกชิ้นส่วน มีระบบตัดไฟอัตโนมัติและยางกันลื่น">
+        <div class="media-wrap">
+          <img src="img/seagull_glass_chopper_06l.jpg" alt="Seagull เครื่องบดสับอาหารไฟฟ้า 0.6 ลิตร (สีครีม)" loading="lazy" />
+          <div class="top-badges">
+            <span class="code-tag">#01</span>
+            <span class="pill-badge">บดละเอียดใน 5 วิ</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="meta-row">
+            <span class="cat-tag">ของดีติดครัว</span>
+            <span class="note-tag">เช็คราคา/โค้ดล่าสุด</span>
+          </div>
+          <h2 class="prod-title">Seagull เครื่องบดสับอาหารไฟฟ้า 0.6 ลิตร (สีครีม)</h2>
+          <ul class="highlights"><li><span class="chk">✓</span><span>บดสับทันใจใน 5 วินาที รอบปั่นสูงสุด 12,500 รอบ/นาที</span></li><li><span class="chk">✓</span><span>ใบมีดสเตนเลส 4 ชั้น + โถแก้วใสหนาไม่ติดกลิ่นอาหาร</span></li><li><span class="chk">✓</span><span>ถอดล้างได้ทุกชิ้นส่วน มีระบบตัดไฟอัตโนมัติและยางกันลื่น</span></li></ul>
+          <a class="cta-btn" href="https://s.shopee.co.th/AKd6zPJhwe?share_channel_code=6" target="_blank" rel="noopener noreferrer">
+            <span>🛒 กดเช็คราคา &amp; สั่งซื้อ (Shopee)</span>
+            <span class="arrow">→</span>
+          </a>
+        </div>
+      </article>
+    </section>
+    <div class="empty" id="emptyState">ไม่พบสินค้าที่ค้นหา ลองพิมพ์คำอื่นดูนะครับ</div>
+
+    <footer class="footer">
+      ราคาและโค้ดส่วนลดอาจเปลี่ยนแปลงตามโปรโมชันของร้านค้า • Ape2itif
+    </footer>
+  </main>
+
+  <script>
+    const searchInput = document.getElementById('searchInput');
+    const chips = Array.from(document.querySelectorAll('.chip'));
+    const cards = Array.from(document.querySelectorAll('.card'));
+    const emptyState = document.getElementById('emptyState');
+    let activeCat = 'all';
+
+    function applyFilter() {
+      const q = (searchInput.value || '').trim().toLowerCase();
+      let shown = 0;
+      cards.forEach((card) => {
+        const catOk = activeCat === 'all' || card.dataset.cat === activeCat;
+        const textOk = !q || (card.dataset.search || '').includes(q);
+        const visible = catOk && textOk;
+        card.style.display = visible ? '' : 'none';
+        if (visible) shown++;
+      });
+      emptyState.style.display = shown === 0 ? 'block' : 'none';
+    }
+
+    chips.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        chips.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeCat = btn.dataset.cat || 'all';
+        applyFilter();
+      });
+    });
+    searchInput.addEventListener('input', applyFilter);
+  </script>
+</body>
+</html>
